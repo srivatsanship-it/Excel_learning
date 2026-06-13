@@ -136,3 +136,123 @@ Three new columns were extracted from the `Product ID` column (format: `DD-MMM-C
 - All formulas reference the `Dataset` sheet.
 - Newly created columns (`Price Range`, `Day`, `Country Code`, `Month`) are appended to the right of the original dataset.
 - The `Product ID` format follows `DD-MMM-CC` (Day-Month-CountryCode), enabling clean text extraction.
+
+
+# 📊 Excel Assignment 2 – Data Cleaning and Transformation
+
+> **Module:**  
+> Data Analytics (DA) — Module 1: Excel  
+> **Topic:**  
+> Data Cleaning, Preparation, Standardization & Transformation using Microsoft Excel
+
+---
+
+## 📌 Overview
+
+This assignment focuses on **real-world data preprocessing** using Microsoft Excel. The raw product dataset contained missing values, inconsistent formatting, typos, duplicates, and poorly structured fields (e.g., combined "Product ID"). 
+
+The cleaned workbook demonstrates practical skills in:
+- Handling missing data
+- Text standardization & correction
+- Duplicate removal
+- Column splitting & merging
+- Number/Date formatting
+- Conditional formatting
+
+---
+
+## 🗂️ Dataset Description
+
+**Dataset:** Product Dataset  
+**Records:** 31 (after duplicate removal)  
+**Original Issues:** Missing prices/categories, typos ("Electroni"), inconsistent casing, duplicate rows.
+
+**Final Columns (after transformation):**
+
+| Column              | Description                          | Format/Notes                  |
+|---------------------|--------------------------------------|-------------------------------|
+| Manufacturing Date  | Extracted DD-MMM from Product ID    | Text/Date formatted          |
+| Country Code        | Extracted country (US, UK, etc.)    | Standardized                 |
+| Product Brand       | Merged Brand + Product Name         | "Brand - Product"            |
+| Price ($)           | Product price                        | Currency ($#,##0)            |
+| Quantity            | Stock quantity                       | Number                       |
+| Category            | Product category                     | Standardized (Electronics, etc.) |
+
+---
+
+## ✅ Tasks Completed
+
+### 1. 🔧 Handling Missing Values
+- **Price column:** 3 missing values filled with **median price ($130)** (robust to outliers).
+- **Category column:** 4 missing values marked as "Unknown" initially; typos like "Electroni" corrected to "Electronics".
+
+### 2. 📝 Correcting Inconsistent Data
+- **Product Name:** Standardized to Title Case using text functions.
+- **Category:** Fixed typos (`Electroni` → `Electronics`) via Find & Replace.
+- Removed unnecessary spaces and inconsistencies.
+
+### 3. 🗑️ Removing Duplicates
+- Identified and removed **3 duplicate rows** based on entire row content.
+- Result: Reduced from 34 to 31 unique records.
+
+### 4. 🔄 Splitting and Merging Data
+- **Split "Product ID"** (e.g., `28-JAN-US`):
+  - `Manufacturing Date` → `28-JAN`
+  - `Country Code` → `US`
+- **Merged columns:** `Brand Name` + `Product Name` → `Product Brand` (e.g., `Dell - Laptop`).
+
+### 5. 💰 Number & Date Formatting
+- **Price:** Applied **Currency** format (`$#,##0`).
+- **Manufacturing Date:** Formatted as **DD-MM-YYYY** where applicable (or kept consistent as DD-MMM with date formatting).
+
+### 6. 🎨 Conditional Formatting
+- **Price column:** Applied **Data Bars** (color scale) to visualize price distribution.
+- **Category column:** Custom rule — highlighted **Electronics** rows in green.
+
+---
+
+## 🛠️ Excel Tools & Techniques Used
+
+- **Data Cleaning:** Find & Replace, Text to Columns, Fill Handle
+- **Formulas:** `MEDIAN()`, `IF()`, `CONCAT()` / `&` for merging
+- **Data Tools:** Remove Duplicates, Text Functions (`LEFT`, `MID`, `RIGHT`, `TRIM`, `PROPER`)
+- **Formatting:** Number Formats, Conditional Formatting Rules
+- **Transformation:** Split Columns, Merge Columns
+
+---
+
+## 📊 Skills Demonstrated
+
+| Skill Area              | Excel Features Used                     |
+|-------------------------|-----------------------------------------|
+| Data Cleaning           | Missing value imputation, typo correction |
+| Data Quality            | Duplicate removal                       |
+| Data Transformation     | Text splitting/merging                  |
+| Formatting              | Currency, Date, Conditional Formatting  |
+| Spreadsheet Proficiency | Structured data preparation             |
+
+---
+
+## 🧑‍💻 How to View
+
+1. Clone or download this repository.
+2. Open **`Cleaned_Excel_Assignment_2.xlsx`** in **Microsoft Excel** (2016+ recommended).
+3. Review the **Dataset** sheet for the fully cleaned data with all formatting applied.
+4. Check the PDF for assignment requirements and screenshots of steps.
+
+---
+
+## 📝 Notes
+
+- All changes preserve data integrity while improving usability for downstream analysis.
+- The workbook is fully formatted and ready for exploration/visualization.
+- Reference file `Assignment 2_ Srivatsan.xlsx` was used as a benchmark for final structure.
+
+---
+
+## About
+
+**Excel Assignment 2** – Part of Data Analytics Module 1.  
+Completed as part of hands-on learning in data preprocessing best practices.  
+
+Feel free to explore, modify, or use as a reference for similar Excel cleaning tasks! 🚀
